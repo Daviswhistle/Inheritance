@@ -1,25 +1,8 @@
-# Mac continuation — 2026-11-10
+# Mac handoff and work history
 
-## Current status — November 10, 2026
+Use [submission status and release evidence](SUBMISSION_READINESS.md) to resume work. [Release history](RELEASE.md) indexes deployment and submission receipts.
 
-Resubmission was confirmed on **November 10 at 15:48 KST**. The accepted
-submission response and an independent Portal read both report **awaiting_review**,
-South Korea only, English and Korean. The refreshed Portal displays
-“In review. Editing is locked until review completes.” The approved English
-explanation was sent unchanged, including the public repository, contract/fee
-package and walkthrough links. [Confirmed receipt](evidence/portal-submission-2026-11-10.json).
-
-The approved English/Korean materials are published at source commit `8b9a727`.
-The November 9 request was withdrawn and is historical. Await TFH's review
-result; do not repeat or withdraw this submission unless the user requests it.
-
-The approved materials are [the English submission explanation](SUBMISSION_REVIEW_DRAFT.en.txt),
-[its Korean translation](SUBMISSION_REVIEW_DRAFT.ko.txt), [the contract/fee package](CONTRACT_REVIEW_PACKAGE.md)
-and [its Korean translation](CONTRACT_REVIEW_PACKAGE.ko.md). Runtime `e73e11f`
-and all deployed contracts are unchanged. The [November 10 final checks](evidence/final-check-2026-11-10.json)
-record 476 contract tests, 25 World Chain fork tests, 12 money-safety scenarios,
-72 UI layouts and 22 production-file comparisons, all passed. Production iOS
-native-host evidence remains 4/4 with simulated approvals.
+The dated checkpoints below preserve the environment, tests and decisions at the time of each run.
 
 ## Historical checkpoint — November 9 submission, withdrawn later that day
 
@@ -31,7 +14,7 @@ The successful changelog includes pinned contract/fee review and walkthrough
 links at d93a162f881bd33ab001fd650bc4ec7af540100e. See
 [the submission receipt](evidence/portal-submission-2026-11-09.json).
 
-Current runtime e73e11f is deployed at https://d0d809d8.inheritance.pages.dev.
+The runtime for this checkpoint was [`e73e11f`](https://d0d809d8.inheritance.pages.dev).
 Deployment 42620431109, general CI 42620431044 and iOS 42620430906 succeeded;
 the latter passed 4/4 with zero failures/skips and its summary/logs/screenshots
 were read. Nineteen public files match production and the immutable release.
@@ -41,13 +24,11 @@ characters. English tagline is 38 characters, Korean 19. Initial >40-character
 annotation validation was corrected before submission. Financial logic and
 contracts are unchanged from the completed owner round trip below.
 
-The November 9 instructions and submission below are historical; the November 10
-status above controls continuation. No new TFH
-email/Telegram message or extra spending is authorized by this status change.
+See [submission readiness](SUBMISSION_READINESS.md) for the active review.
 
 ## Native setup and financial verification checkpoint — November 9
 
-Current runtime `80a2f18` is deployed at https://05c5fe99.inheritance.pages.dev.
+The runtime tested at this checkpoint was [`80a2f18`](https://05c5fe99.inheritance.pages.dev).
 Deployment 42613413275 and general CI 42613413249 succeeded. The latest iOS run
 42613413262 passed 4/4 with no failures/skips; its downloaded summary, third
 landscape keyboard and recovered-USDC screenshots were reviewed. The supplemental

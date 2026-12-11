@@ -1,29 +1,6 @@
-# World App guideline review — November 10, 2026
+# World App guideline review
 
-## Current status — November 10, 2026
-
-Resubmission was confirmed on **November 10 at 15:48 KST**. The accepted
-submission response and an independent Portal read both report **awaiting_review**,
-South Korea only, English and Korean. The refreshed Portal displays
-“In review. Editing is locked until review completes.” The approved English
-explanation was sent unchanged, including the public repository, contract/fee
-package and walkthrough links. [Confirmed receipt](evidence/portal-submission-2026-11-10.json).
-
-The approved English/Korean materials are published at source commit `8b9a727`.
-The November 9 request was withdrawn and is historical. Await TFH's review
-result; do not repeat or withdraw this submission unless the user requests it.
-
-The approved materials are [the English submission explanation](SUBMISSION_REVIEW_DRAFT.en.txt),
-[its Korean translation](SUBMISSION_REVIEW_DRAFT.ko.txt), [the contract/fee package](CONTRACT_REVIEW_PACKAGE.md)
-and [its Korean translation](CONTRACT_REVIEW_PACKAGE.ko.md). Runtime `e73e11f`
-and all deployed contracts are unchanged. The [November 10 final checks](evidence/final-check-2026-11-10.json)
-record 476 contract tests, 25 World Chain fork tests, 12 money-safety scenarios,
-72 UI layouts and 22 production-file comparisons, all passed. Production iOS
-native-host evidence remains 4/4 with simulated approvals.
-
-This is an implementation and evidence review, not World App approval, legal
-certification or an independent security audit. Current production revisions
-and test outcomes are recorded in RELEASE.md.
+See [submission status and release evidence](SUBMISSION_READINESS.md) for the active request, release scope and latest verification. See [contracts and fees](CONTRACT_REVIEW_PACKAGE.md) for the package linked in the November 10 submission.
 
 ## Authentication and privacy corrections
 
@@ -52,13 +29,8 @@ acceptance are determined by the review; they are not inferred from test results
 
 ## Verification boundaries
 
-- Actual Android World App evidence covers sign-in cancellation/retry/success,
-  contacts, keyboard, one received self-notification, WLD and USDC deposit/full
-  withdrawal, reopening and regional controls. See WORLD_APP_ACCEPTANCE.md.
-- Native iOS host tests use real MiniKit transport with simulated approvals.
-  Run `41483406437` never started tests: GitHub could not allocate a hosted Mac
-  runner. Its failure is infrastructure evidence, not an app test failure or
-  pass. Latest rerun results belong in RELEASE.md.
+- Physical Android World App completed current-factory WLD and USDC deposits, top-ups, renewal, full withdrawal and restart recovery. [Transaction evidence](evidence/android-current-factories-2026-11-09.json)
+- The production build passed four native iOS host tests with simulated wallet approvals. [Release evidence](SUBMISSION_READINESS.md)
 - Actual iOS World App approval/permissions and the beneficiary's complete
   production claim-to-payment journey remain unverified. Local contract/browser
   coverage does not replace those observations. Additional real-fund tests
@@ -123,7 +95,7 @@ Foundry 1.3.2 release and retains its own coverage artifact. `--ir-minimum`
 coverage instrumentation can have imperfect source mappings and differs from
 the normal optimized deployment build.
 
-## Verification and remaining external evidence
+## Historical verification before the November 10 submission
 
 - Earlier local contract suite: 375 passed, zero failed, five fork tests skipped without
   an explicitly configured live RPC. This run does not certify current market liquidity.
@@ -161,7 +133,7 @@ unverified on the actual host. Physical iPhone acceptance, first-use human compr
 independent security audit have not been established. See the acceptance table
 for the precise boundary.
 
-The current Portal draft country is KR only. AR/CO were deferred by the operator. US/CA/AU/JP were removed during
+At this checkpoint, the Portal draft listed South Korea only. AR/CO were deferred by the operator. US/CA/AU/JP were removed during
 this review; GB/SG had already been removed. This is a store-scope decision, not
 a government approval or public-site geoblock. The selected-market assessment
 does not depend on receiving an FIU letter. Other markets
@@ -171,25 +143,19 @@ The withdrawn requests remain historical. The subsequent territorial controls
 and Portal intake decision are recorded below. Country selection by itself
 does not establish TFH acceptance or deployment readiness.
 
-## November 1–2 territorial controls and contract-review intake
+## Historical territorial controls and review intake — November 1–2
 
-The official interface now gates new vault/deposit requests on KR-only edge
-country plus explicit per-wallet residence confirmation. No default residence is
-selected; Help permits correction. Unknown/unavailable location blocks new
-requests while preserving existing exits, renewals, claims and receipt recovery.
-Direct contract access remains permissionless; IP location and self-attestation
-are not independently verified residence or sanctions screening.
+At that checkpoint, the app gated new vault/deposit requests on KR-only edge
+country plus explicit per-wallet residence confirmation. Users selected their
+residence in Help. Unknown locations blocked new requests while allowing existing
+exits, renewals, claims and receipt recovery. Direct contract access remained
+permissionless.
 
-The user authorized resubmission after preparation, requesting existing-contract
-and fee review in the Portal rather than sending another support email. The
-October 25 thread still has no reply. The review request explicitly discloses the
-unverified source-sharing history and requests any separate remediation/intake
-steps. None of this is described as TFH acceptance or a completed external audit.
+The November 1–2 records describe the contract-review routing considered at that time. The [November 10 receipt](evidence/portal-submission-2026-11-10.json) records the request that is currently under review.
 
-November 2 completion: the regional controls are deployed and matched by live
-asset readback. Physical Android residence, reset and blocked-top-up checks passed.
+On November 2, live asset readback confirmed the deployment of these controls. Physical Android residence, reset and blocked-top-up checks passed.
 Current-source native iOS checks and the follow-up with three additional
 foreground/Done cycles passed; one earlier non-reproduced native dismissal failure
 is retained in RELEASE.md. The Portal availability description was independently
 read back with KR/AR/CO preserved. That request was later withdrawn for the Korea-only scope change; the current
-status is recorded above. External contract/fee acceptance remains a question for TFH.
+status is recorded in [submission readiness](SUBMISSION_READINESS.md).

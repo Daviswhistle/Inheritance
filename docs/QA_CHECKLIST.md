@@ -1,6 +1,6 @@
 # Release verification
 
-Use current evidence, not checked boxes copied from a previous release. Local release results and acceptance criteria are in `docs/RELEASE.md`; deployment receipts are the GitHub Actions runs for the exact release commit. Verify live automation separately through its health cycle.
+Use this checklist for a new release. See [submission status and release evidence](SUBMISSION_READINESS.md) for the results of the active submission, and [release history](RELEASE.md) for earlier runs. Verify live automation separately through its health cycle.
 
 ## October 24 guideline checks
 
@@ -144,9 +144,9 @@ for a human comprehension study.
 - Cron actually advances finalizer cycle status, dedicated signer is funded, gas caps are present and no secrets are in the public bundle.
 - Portal descriptions/images match actual rules; record actual review-submission status without claiming approval.
 
-## External evidence still needed
+## Device and reviewer checks for a new release
 
-Actual World App iOS/Android wallet approvals, permission dialogs, contacts and recipient notification delivery still require World App integration evidence. The native hosts use the real installed SDK, but their approvals and delivery responses are simulated; passing those hosts does not verify the World App service or native approval UI. Store approval is a separate external decision. No independent external contract audit has been performed.
+Record physical World App results for the changed flows, including approvals, permission dialogs, contact selection or notification delivery where applicable. Label native-host approvals and delivery responses as simulated. The [device acceptance record](WORLD_APP_ACCEPTANCE.md) and [submission readiness](SUBMISSION_READINESS.md) describe coverage for the November release.
 
 For first-use acceptance on a real device, ask someone unfamiliar with the app to explain who can receive funds and when, prepare a draft without assistance, find the fees and risks, locate check-in, and open a received plan. Verify they understand that login is not check-in and that missing the deadline alone does not send funds. Try amount/recipient input with the native keyboard and return from wallet cancellation. Record actual observations before claiming ease of use or user preference; automated success is not evidence that people like the app.
 

@@ -1,4 +1,6 @@
-# Release evidence
+# Release history and evidence
+
+See [submission readiness](SUBMISSION_READINESS.md) for the active review and release evidence. Entries below record what each release or submission established at the time.
 
 ## November 10 — resubmission confirmed and approved materials published
 
@@ -33,7 +35,7 @@ materials were local drafts pending user review. No resubmission or runtime chan
 was made during the withdrawal. Prior submitted content remains preserved in Git and its original receipt.
 
 
-## November 9, 2026 — resubmission confirmed
+## November 9, 2026 — submission later withdrawn
 
 At **22:08:52 KST / 13:08:52 UTC**, the authorized Portal submission returned
 `awaiting_review` for `meta_9cf3b324ec9a1838a56c5b6d98be8674`. An independent

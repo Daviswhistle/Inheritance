@@ -1,35 +1,18 @@
-# Current submission readiness — November 10, 2026
+# Submission status and release evidence
 
-## Current status — November 10, 2026
+## Active submission
 
-Resubmission was confirmed on **November 10 at 15:48 KST**. The accepted
-submission response and an independent Portal read both report **awaiting_review**,
-South Korea only, English and Korean. The refreshed Portal displays
-“In review. Editing is locked until review completes.” The approved English
-explanation was sent unchanged, including the public repository, contract/fee
-package and walkthrough links. [Confirmed receipt](evidence/portal-submission-2026-11-10.json).
+The portal received the November 10, 2026 resubmission at **15:48 KST**. The World Developer Portal still reported **`awaiting_review`** on December 11, 2026, at 17:27 KST. The request lists South Korea and supports English and Korean. [Submission receipt](evidence/portal-submission-2026-11-10.json)
 
-The approved English/Korean materials are published at source commit `8b9a727`.
-The November 9 request was withdrawn and is historical. Await TFH's review
-result; do not repeat or withdraw this submission unless the user requests it.
-
-The approved materials are [the English submission explanation](SUBMISSION_REVIEW_DRAFT.en.txt),
-[its Korean translation](SUBMISSION_REVIEW_DRAFT.ko.txt), [the contract/fee package](CONTRACT_REVIEW_PACKAGE.md)
-and [its Korean translation](CONTRACT_REVIEW_PACKAGE.ko.md). Runtime `e73e11f`
-and all deployed contracts are unchanged. The [November 10 final checks](evidence/final-check-2026-11-10.json)
-record 476 contract tests, 25 World Chain fork tests, 12 money-safety scenarios,
-72 UI layouts and 22 production-file comparisons, all passed. Production iOS
-native-host evidence remains 4/4 with simulated approvals.
+The receipt records the exact [English review explanation](SUBMISSION_REVIEW_DRAFT.en.txt), with a [Korean translation](SUBMISSION_REVIEW_DRAFT.ko.txt) in the repository. The submission links the [contract and fee package](CONTRACT_REVIEW_PACKAGE.md) and [reviewer walkthrough](REVIEW_NOTES.md). See [release history](RELEASE.md) for the withdrawn November 9 request.
 
 ## Current product and review scope
 
 - App: **상속 / Inheritance**, `app_28c40a2a42b7f6c95789c2d5231b1314`.
 - Production: https://inheritance.pages.dev/; current runtime `e73e11f`.
   The earlier copy-review baseline was `cb4eab1`.
-- Confirmed Portal state: `awaiting_review`, South Korea only, English and Korean.
 - Store availability is South Korea only. The app does not require a residence
-  declaration or use IP/network country to gate setup or deposits. Earlier
-  regional-control checklists are historical and do not authorize restoration.
+  declaration or use the connection country when users set up a plan or deposit. [Launch scope](LAUNCH_SCOPE.md)
 - Current World Chain (480) yield factories: WLD
   `0xaC23bd1aF03ce3A178ac9dc54e0159005422F0ff`; USDC
   `0xB3d5ead33a91287C2D39b345041D5a44dC381c5e`.
@@ -38,6 +21,8 @@ native-host evidence remains 4/4 with simulated approvals.
   recipient at `0xe819320ed3d03f9912b06a48cc5e7f06060cc67a`.
 
 ## Completed evidence
+
+The [Korean listing draft](store/listing-next.ko.txt) revises the opening sentence. The [November 9 listing record](store/listing-2026-11-09.json) preserves the text saved in the portal for this submission.
 
 | Area | Observed result and boundary |
 | --- | --- |

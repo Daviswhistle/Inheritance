@@ -1,42 +1,18 @@
-# Launch scope — November 10, 2026
+# Launch scope
 
-## Current status — November 10, 2026
-
-Resubmission was confirmed on **November 10 at 15:48 KST**. The accepted
-submission response and an independent Portal read both report **awaiting_review**,
-South Korea only, English and Korean. The refreshed Portal displays
-“In review. Editing is locked until review completes.” The approved English
-explanation was sent unchanged, including the public repository, contract/fee
-package and walkthrough links. [Confirmed receipt](evidence/portal-submission-2026-11-10.json).
-
-The approved English/Korean materials are published at source commit `8b9a727`.
-The November 9 request was withdrawn and is historical. Await TFH's review
-result; do not repeat or withdraw this submission unless the user requests it.
-
-The approved materials are [the English submission explanation](SUBMISSION_REVIEW_DRAFT.en.txt),
-[its Korean translation](SUBMISSION_REVIEW_DRAFT.ko.txt), [the contract/fee package](CONTRACT_REVIEW_PACKAGE.md)
-and [its Korean translation](CONTRACT_REVIEW_PACKAGE.ko.md). Runtime `e73e11f`
-and all deployed contracts are unchanged. The [November 10 final checks](evidence/final-check-2026-11-10.json)
-record 476 contract tests, 25 World Chain fork tests, 12 money-safety scenarios,
-72 UI layouts and 22 production-file comparisons, all passed. Production iOS
-native-host evidence remains 4/4 with simulated approvals.
+See [submission status and release evidence](SUBMISSION_READINESS.md) for the active review.
 
 ## Current release scope — South Korean store only
 
 South Korea is the sole store country. The app does not ask for residence or
-check the connection country before setup or deposit. Historical territorial
-controls below are retained as dated records, not the current runtime policy.
+check the connection country before setup or deposit. The country assessments and access controls below record the November 1–2 decisions.
 
 ## Historical checkpoint — November 2 Korea-only release, withdrawn
 
-The intended release scope remains **South Korea (KR) only**. The November 2
-Korea-only submission and its `awaiting_review` receipt are historical: the
-operator subsequently withdrew the request. The repository record at that checkpoint was
-**unverified**, as documented in REVIEW_NOTES.md and RELEASE.md. This is a
-withdrawal status, not Portal approval. This local audit does not submit or
-change Portal configuration; read the actual Portal before any future submission.
+The November 2 Korea-only submission was withdrawn. The Portal returned to
+`unverified` at that checkpoint. See [release history](RELEASE.md).
 
-Runtime `afd5bab` limits new plans and deposits to KR residence and KR network
+At that checkpoint, runtime `afd5bab` limited new plans and deposits to KR residence and KR network
 location. Prior AR/CO residence records cannot authorize new requests. Existing
 balances, withdrawals, renewals, claims and submitted-transaction recovery remain
 accessible outside KR. Local eligibility (11 tests), WebKit (21 checks / 31
@@ -329,20 +305,15 @@ choice. Re-enabling previously assessed AR/CO requires a new operator decision;
 other broader access needs a separately evaluated product or licensed route,
 not repeated speculative searches or a universal government letter.
 
-## November 2 access rules and review record
+## Historical access rules and review record — November 2
 
-The Portal setting controls store availability. The official interface now
-checks Cloudflare's request-country metadata plus a separately confirmed,
+At this checkpoint, the app checked Cloudflare's request-country metadata plus a separately confirmed,
 wallet-specific residence choice before requesting a new vault or deposit.
-Both must be KR. Stored AR/CO confirmations are rejected for new requests. Unknown locations, outages and unsupported countries
-fail closed for new requests. Each new wallet request checks the edge again;
-a display snapshot never authorizes it. Residence is not preselected, and can
-be changed from Help. The endpoint stores neither IPs nor eligibility records;
-residence confirmation stays on the device.
+Both checks had to indicate KR. Earlier AR/CO confirmations and requests with unknown or unavailable locations were blocked. Each wallet request repeated the location check. Users could change their residence setting in Help. The endpoint stored neither IP addresses nor eligibility records. Residence confirmation stayed on the device.
 
 Sign-in, existing balances, withdrawals, renewals, settings, claims, rewards
-already owed and recovery of prior submissions remain available. This is an
-official-interface restriction, not a block on direct immutable-contract calls,
+already owed and recovery of prior submissions remained available. This was an
+app interface restriction, not a block on direct immutable-contract calls,
 a residence verification service or reliable VPN detection. Source/test entry
 points are `app/functions/api/eligibility.ts`, `app/shared/new-plan-policy.ts`,
 `app/src/new-plan-eligibility.ts`, `scripts/test-eligibility.mjs` and the existing
@@ -359,10 +330,4 @@ sent, and no universal legal certificate, paid audit or fresh deployment is
 invented as mandatory. Verified preparation led to the November 2 resubmission;
 an FIU letter or further research into every unselected country was not required.
 
-The subsequent November 1 instruction authorizes submission **after preparation
-is complete**, with existing-source/fee review requested through the official
-Portal. The user declined another support email. The Portal request must disclose
-the unverified sharing history and ask TFH to specify any separate intake or
-remediation step; source availability is not prior acceptance. This replaces
-waiting indefinitely for an unanswered support email as a prerequisite to asking
-for that review. It does not declare the historical requirement satisfied.
+The November 1–2 preparation record considered how to route the existing-contract review. The November 10 submission requests review of the deployed contracts and disclosed fees and links the approved [contract and fee package](CONTRACT_REVIEW_PACKAGE.md). The [submission receipt](evidence/portal-submission-2026-11-10.json) preserves the text sent to the portal.
