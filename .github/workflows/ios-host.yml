@@ -1,24 +1,8 @@
 name: iOS native host
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - 'app/**'
-      - 'contracts/**'
-      - 'test/mocks/**'
-      - 'foundry.toml'
-      - 'test-hosts/ios/**'
-      - 'scripts/test-host/**'
-      - '.github/workflows/ios-host.yml'
-  pull_request:
-    paths:
-      - 'app/**'
-      - 'contracts/**'
-      - 'test/mocks/**'
-      - 'foundry.toml'
-      - 'test-hosts/ios/**'
-      - 'scripts/test-host/**'
-      - '.github/workflows/ios-host.yml'
+  workflow_call:
+
 permissions:
   contents: read
 jobs:

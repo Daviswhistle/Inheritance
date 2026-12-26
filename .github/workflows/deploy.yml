@@ -1,17 +1,6 @@
 name: Deploy mini app (Cloudflare Pages)
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "app/**"
-      - "backend/**"
-      - "scripts/test-notify-alerts.mjs"
-      - "scripts/test-notify-db.mjs"
-      - "scripts/test-notify-auth.mjs"
-      - "package.json"
-      - "package-lock.json"
-      - ".github/workflows/deploy.yml"
   workflow_dispatch:
     inputs:
       operator_mode:
@@ -25,11 +14,21 @@ permissions:
 
 concurrency:
   group: pages-deploy
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/ci.yml
+
+  verify_ios:
+    needs: verify
+    if: inputs.operator_mode == 'none'
+    uses: ./.github/workflows/ios-host.yml
+
   auth:
-    if: ${{ github.event_name != 'workflow_dispatch' || inputs.operator_mode == 'none' }}
+    needs: [verify, verify_ios]
+    if: ${{ inputs.operator_mode == 'none' }}
     name: Validate auth and prepare shared D1
     runs-on: ubuntu-latest
     steps:
@@ -67,7 +66,7 @@ jobs:
           printf '%s' "$SIWE_SECRET" | npx wrangler pages secret put SIWE_SECRET --project-name inheritance --config app/wrangler.toml
 
   deploy:
-    if: ${{ github.event_name != 'workflow_dispatch' || inputs.operator_mode == 'none' }}
+    if: ${{ inputs.operator_mode == 'none' }}
     name: Build & deploy to Pages
     # New primary routes must not become visible before the Worker recognizes
     # them and continues to support every retained generation.
@@ -194,7 +193,7 @@ jobs:
 
   # Worker 검증을 통과한 뒤에만 Pages에 새 계약 경로를 노출한다.
   notify:
-    if: ${{ github.event_name != 'workflow_dispatch' || inputs.operator_mode == 'none' }}
+    if: ${{ inputs.operator_mode == 'none' }}
     name: Deploy notification backend
     needs: auth
     runs-on: ubuntu-latest
@@ -382,8 +381,9 @@ jobs:
           NODE
 
   operator_page:
+    needs: verify
     name: Publish isolated operator page without changing product runtime
-    if: ${{ github.event_name == 'workflow_dispatch' && inputs.operator_mode != 'none' }}
+    if: ${{ inputs.operator_mode != 'none' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
