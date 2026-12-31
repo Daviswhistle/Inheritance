@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
-import {createServer} from 'node:net';
+import { freePort } from "./free-port.mjs";
 import {spawn} from 'node:child_process';
 import {readFileSync, writeFileSync, mkdirSync} from 'node:fs';
 import {setTimeout as sleep} from 'node:timers/promises';
@@ -16,7 +16,6 @@ const {Contract,ContractFactory,JsonRpcProvider,parseUnits}=require('ethers');
 const {launch,ACCOUNTS,HELPERS}=await import(root+'/scripts/verify/drv.mjs');
 const evidence={suite:'complete-plan-experience',localOnly:true,snapshots:[],findings:{}};
 let anvil,provider,vite; const pages=[];
-async function freePort(){const s=createServer();await new Promise(r=>s.listen(0,'127.0.0.1',r));const p=s.address().port;await new Promise(r=>s.close(r));return p;}
 async function until(fn,label,ms=25000){const end=Date.now()+ms;while(Date.now()<end){if(await fn())return;await sleep(150);}throw Error('Timed out: '+label);}
 function artifact(name,file=name){return JSON.parse(readFileSync(`${root}/out/${file}.sol/${name}.json`,'utf8'));}
 async function deploy(name,args,signer,file=name){const a=artifact(name,file);const c=await new ContractFactory(a.abi,a.bytecode.object,signer).deploy(...args);await c.waitForDeployment();return c;}

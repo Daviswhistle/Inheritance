@@ -176,6 +176,15 @@ function configureLegacyUsdc(context, overrides = {}) {
   return context.vaults.get(LEGACY_USDC_VAULT);
 }
 
+function limitExternalCalls(context) {
+  const requests = { count: 0 };
+  globalThis.fetch = async (input, init) => {
+    if (++requests.count > 50) throw new Error("Too many external subrequests");
+    return context.mockFetch(input, init);
+  };
+  return requests;
+}
+
 async function test(name, run) {
   const context = fixture();
   globalThis.fetch = context.mockFetch;
@@ -712,32 +721,27 @@ try {
   });
   await test("eleven related vaults are returned across stable three-candidate pages below the Free external limit", async (context) => {
     const addresses = await addRelatedWatchers(context);
-    let externalCalls = 0;
-    globalThis.fetch = async (input, init) => {
-      externalCalls++;
-      if (externalCalls > 50) throw new Error("Too many external subrequests");
-      return context.mockFetch(input, init);
-    };
+    const requests = limitExternalCalls(context);
     const found = [];
     const counts = [];
     let cursor = null;
     do {
-      externalCalls = 0;
+      requests.count = 0;
       const response = await call(context, cursor ? `?cursor=${cursor}` : "", HEIR);
       assert.equal(response.status, 200, await response.clone().text());
       const data = await response.json();
       assert.ok(data.watchers.length <= 3);
       found.push(...data.watchers.map((entry) => entry.vaultAddress));
-      assert.ok(externalCalls <= 18, `${externalCalls} external calls exceeds the three-candidate bound`);
-      counts.push(externalCalls);
+      assert.ok(requests.count <= 18, `${requests.count} external calls exceeds the three-candidate bound`);
+      counts.push(requests.count);
       assert.ok(data.nextCursor === null || !cursor || data.nextCursor > cursor);
       cursor = data.nextCursor;
     } while (cursor);
     assert.deepEqual(found, addresses);
     assert.deepEqual(counts, [18, 18, 18, 12]);
-    externalCalls = 0;
+    requests.count = 0;
     assert.equal((await call(context, `?cursor=${addresses[3]}`, HEIR, undefined, null)).status, 401);
-    assert.equal(externalCalls, 0, "Unauthenticated pagination must not make chain requests");
+    assert.equal(requests.count, 0, "Unauthenticated pagination must not make chain requests");
   });
   await test("watcher cursor is validated and filtered empty pages still advance to authorized vaults", async (context) => {
     const addresses = await addRelatedWatchers(context, 9);
@@ -762,30 +766,26 @@ try {
     const state = configureUSDC(context, { expired: true, remaining: 0 });
     const addresses = await addRelatedWatchers(context);
     for (const address of addresses) context.vaults.set(address, { ...state, owner: context.vaults.get(address).owner });
-    let externalCalls = 0;
-    globalThis.fetch = async (input, init) => {
-      if (++externalCalls > 50) throw new Error("Too many external subrequests");
-      return context.mockFetch(input, init);
-    };
+    const requests = limitExternalCalls(context);
     const found = [], counts = [];
     let cursor = null;
     do {
-      externalCalls = 0;
+      requests.count = 0;
       const response = await call(context, cursor ? `?cursor=${cursor}` : "", HEIR);
       assert.equal(response.status, 200, await response.clone().text());
       const data = await response.json();
       found.push(...data.watchers.map(watcher => watcher.vaultAddress));
-      counts.push(externalCalls);
+      counts.push(requests.count);
       cursor = data.nextCursor;
     } while (cursor);
     assert.deepEqual(found, addresses);
     assert.deepEqual(counts, [33, 33, 33, 22]);
-    externalCalls = 0;
+    requests.count = 0;
     const cycle = await __test.runCheckCycle(context.env);
     assert.equal(cycle.checked, 2);
     assert.equal(cycle.notified, 2);
     assert.equal(context.deliveries.length, 2);
-    assert.equal(externalCalls, 42);
+    assert.equal(requests.count, 42);
     console.log("  USDC pages: 33/33/33/22 requests; notification cycle: 42 requests");
   });
   await test("settled USDC discovery stays below 50 requests with finalized recipient proof", async (context) => {
@@ -802,21 +802,17 @@ try {
       context.finalizedVaults.set(address, { ...settled });
       await __test.saveWatcher(context.env, watcher(address, owner, ZERO, { inheritanceRecipient: HEIR }));
     }
-    let externalCalls = 0;
-    globalThis.fetch = async (input, init) => {
-      if (++externalCalls > 50) throw new Error("Too many external subrequests");
-      return context.mockFetch(input, init);
-    };
+    const requests = limitExternalCalls(context);
     const counts = [], found = [];
     let cursor = null;
     do {
-      externalCalls = 0;
+      requests.count = 0;
       const response = await call(context, cursor ? `?cursor=${cursor}` : "", HEIR);
       assert.equal(response.status, 200, await response.clone().text());
       const data = await response.json();
       assert.ok(data.watchers.length <= 3);
       found.push(...data.watchers.map(entry => entry.vaultAddress));
-      counts.push(externalCalls);
+      counts.push(requests.count);
       cursor = data.nextCursor;
     } while (cursor);
     assert.deepEqual(found, addresses);
@@ -835,16 +831,12 @@ try {
       context.finalizedVaults.set(address, { ...settled });
       await __test.saveWatcher(context.env, watcher(address, settled.owner, HEIR));
     }
-    let externalCalls = 0;
-    globalThis.fetch = async (input, init) => {
-      if (++externalCalls > 50) throw new Error("Too many external subrequests");
-      return context.mockFetch(input, init);
-    };
+    const requests = limitExternalCalls(context);
     const cycle = await __test.runCheckCycle(context.env);
     assert.deepEqual(cycle, { checked: 2, notified: 2 });
     assert.equal(context.deliveries.length, 2);
-    assert.equal(externalCalls, 46);
-    console.log(`  Settled yield completion cycle: ${externalCalls} requests`);
+    assert.equal(requests.count, 46);
+    console.log(`  Settled yield completion cycle: ${requests.count} requests`);
   });
   await test("RPC failures during watcher verification fail the page instead of reporting partial success", async (context) => {
     const addresses = await addRelatedWatchers(context, 9);

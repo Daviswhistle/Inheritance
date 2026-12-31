@@ -93,7 +93,6 @@ const castUint = (a) => {
   const m = s.match(/^\s*(\d+)/);
   return m ? BigInt(m[1]) : 0n;
 };
-const sendOk = (a) => castSend(a);
 
 function emptySlot(addr) {
   // `cast call` 은 32바이트 반환값이라 "0x" + 64 hex(=66자) 다. 40자 정규식에 그대로

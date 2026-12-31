@@ -22,7 +22,7 @@ try{
  const privateDir=temp+"/private";mkdirSync(privateDir);
  await assert.rejects(ensureFallbackAccount({initialize:true,directory:privateDir,pinnedManifestPath:publicPath}),/Pinned funding account keystore is missing/);
  assert.equal(existsSync(privateDir+"/deployment-keystore.json"),false);
-}catch(error){throw error;}finally{rmSync(temp,{recursive:true,force:true});}
+}finally{rmSync(temp,{recursive:true,force:true});}
 const socket=createServer();await new Promise(r=>socket.listen(0,"127.0.0.1",r));const port=socket.address().port;await new Promise(r=>socket.close(r));
 const child=spawn(process.env.ANVIL_BINARY||"anvil",["--port",String(port),"--chain-id","480","--fork-url",process.env.WORLDAPP_TEST_FORK_RPC||"https://worldchain-mainnet.g.alchemy.com/public","--fork-block-number",String(fixture.observation.number),"--gas-price",fixture.quote.gasPriceWei,"--silent"],{stdio:"ignore"});
 let spawnError;child.on("error",e=>spawnError=e);const provider=new JsonRpcProvider(`http://127.0.0.1:${port}`,480,{batchMaxCount:1,cacheTimeout:-1});
