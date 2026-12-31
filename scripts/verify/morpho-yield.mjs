@@ -3,19 +3,12 @@
 import assert from "node:assert/strict";
 import { readFileSync, writeFileSync } from "node:fs";
 import { spawn } from "node:child_process";
-import { createServer } from "node:net";
+import { freePort } from "./free-port.mjs";
 import { setTimeout as sleep } from "node:timers/promises";
 import { AbiCoder, Contract, ContractFactory, JsonRpcProvider, parseEther, keccak256 } from "ethers";
 import { createServer as createVite } from "../../app/node_modules/vite/dist/node/index.js";
 import { launch, ACCOUNTS, HELPERS } from "./drv.mjs";
 
-async function freePort() {
-  const socket = createServer();
-  await new Promise(resolve => socket.listen(0, "127.0.0.1", resolve));
-  const port = socket.address().port;
-  await new Promise(resolve => socket.close(resolve));
-  return port;
-}
 async function until(work, label = "yield UI") {
   const until = Date.now() + 35_000;
   while (Date.now() < until) { if (await work()) return; await sleep(150); }

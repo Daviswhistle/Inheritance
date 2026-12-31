@@ -3,19 +3,12 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { spawn } from "node:child_process";
 import { createServer as http } from "node:http";
-import { createServer as net } from "node:net";
+import { freePort } from "./free-port.mjs";
 import { setTimeout as sleep } from "node:timers/promises";
 import { Contract, ContractFactory, JsonRpcProvider } from "ethers";
 import { createServer as createVite } from "../../app/node_modules/vite/dist/node/index.js";
 import { launch, ACCOUNTS, HELPERS } from "./drv.mjs";
 
-async function freePort() {
-  const server = net();
-  await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
-  const port = server.address().port;
-  await new Promise(resolve => server.close(resolve));
-  return port;
-}
 async function until(work, timeout = 30000) {
   const end = Date.now() + timeout;
   while (Date.now() < end) { if (await work()) return; await sleep(200); }
