@@ -154,11 +154,6 @@ async function cleanSlot() {
   log(`  정리 후 vaultOf = ${vaultOf(owner.a)}`);
 }
 
-/** 마지막에 슬롯을 다시 비운다 — 다음 실행을 위해. */
-function releaseIfPossible() {
-  emptySlot();
-}
-
 // Own a fresh server rather than reusing a stale build on a fixed port.
 // envDir:false prevents production yield routes from entering a basic-vault fixture.
 for (const key of Object.keys(process.env)) if (key.startsWith("VITE_")) delete process.env[key];
@@ -365,7 +360,7 @@ if (formAfter.heir && formAfter.create) {
 }
 
 await b.close();
-await releaseIfPossible();
+await emptySlot();
 
 log(`\n  통과 ${pass} / 실패 ${fail}`);
 process.exitCode = fail ? 1 : 0;
