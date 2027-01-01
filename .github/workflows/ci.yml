@@ -90,6 +90,10 @@ jobs:
         working-directory: .
         run: node scripts/test-worldapp-funding-proof-result.mjs
 
+      - name: Preserve the deployment ledger across factory releases
+        working-directory: .
+        run: node --test scripts/test-factory-record.mjs
+
       - name: Reject rollout that drops an existing factory generation
         working-directory: .
         run: node scripts/test-deployed-factory-support.mjs
