@@ -1002,13 +1002,18 @@ contract InheritanceVaultWLDTest is Test {
         _fileOnly(vault, heir);
     }
 
-    function test_HeirCanStillRescueAfterExpiry() public {
-        // 상속 대상이 아닌 토큰은 이의제기 상태에서도 owner 가 회수할 수 있어야 한다.
-        // 안 되면 잘못 전송된 자금이 영구히 갇힌다.
+    function test_OwnerRescuesUnknownTokenDuringChallenge() public {
+        MockERC20 stray = new MockERC20("Stray", "STRAY");
+        stray.mint(address(vault), 7 ether);
         _expire();
         _fileOnly(vault, heir);
+
         vm.prank(owner);
-        vault.ownerRescueUnknownERC20(address(0xBEEF), 1, owner);
+        vault.ownerRescueUnknownERC20(address(stray), 7 ether, owner);
+
+        assertEq(stray.balanceOf(owner), 7 ether);
+        assertEq(stray.balanceOf(address(vault)), 0);
+        assertTrue(vault.claimPending());
     }
 
     function test_ReleaseBlockedWhileClaimPending() public {
