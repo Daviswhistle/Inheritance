@@ -18,7 +18,8 @@
 //
 // 사용:  node scripts/deploy-factory.mjs
 // 키는 .env.deploy 에서 읽는다 (argv·환경변수 덤프로 절대 새지 않는다).
-import { readFileSync, writeFileSync, appendFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
+import { prepareFactoryRecord } from "./factory-record.mjs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -129,6 +130,7 @@ if (process.env.DRY_RUN) {
   process.exit(0);
 }
 
+const recordDeployment = prepareFactoryRecord(DEPLOYMENTS);
 log("  브로드캐스트…");
 let sent = false;
 for (let a = 0; a < 6 && !sent; a++) {
@@ -195,13 +197,12 @@ if (fail === 0) {
   const rawReceipt = await anyCall("receipt fees", p => p.send("eth_getTransactionReceipt", [hash]));
   const paid = BigInt(receipt.gasUsed) * BigInt(receipt.gasPrice) + BigInt(rawReceipt.l1Fee || 0);
   const row = `\n| ${new Date().toISOString().slice(0, 10)} | \`${deployed}\` | ${receipt.blockNumber} | \`${hash}\` | ${receipt.gasUsed} | ${ethers.formatEther(paid)} ETH (execution + L1) |\n`;
-  let cur = "";
-  try { cur = readFileSync(DEPLOYMENTS, "utf8"); } catch {}
-  if (!cur.includes("## 메인넷")) {
-    cur = `# 배포 기록\n\n## 메인넷 (World Chain, chainId 480)\n\n| 날짜 | 팩토리 | 블록 | tx | gasUsed | 비용 |\n|---|---|---|---|---|---|\n`;
+  try {
+    recordDeployment(row);
+  } catch (error) {
+    console.error("배포는 완료됐으나 기록에 실패했습니다. 재전송하지 말고 다음 행을 확인하세요.", row);
+    throw error;
   }
-  cur += row;
-  writeFileSync(DEPLOYMENTS, cur);
   log(`\n  기록 추가: DEPLOYMENTS.md`);
 }
 
