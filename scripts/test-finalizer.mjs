@@ -23,16 +23,23 @@ const root = fileURLToPath(new URL("..", import.meta.url));
 const deploymentWorkflow = readFileSync(root + "/.github/workflows/deploy.yml", "utf8");
 const yieldDeploymentGas = deploymentWorkflow.match(/YIELD_EXECUTION_GAS=(\d+)/)[1];
 const usdcDeploymentGas = deploymentWorkflow.match(/USDC_EXECUTION_GAS=(\d+)/)[1];
-const artifact = (file, name = file) =>
-  JSON.parse(readFileSync(root + "/out/" + file + ".sol/" + name + ".json", "utf8"));
+const artifacts = new Map();
+function artifact(file, name = file) {
+  const path = root + "/out/" + file + ".sol/" + name + ".json";
+  if (!artifacts.has(path)) {
+    const compiled = JSON.parse(readFileSync(path, "utf8"));
+    artifacts.set(path, { ...compiled, interface: new Interface(compiled.abi) });
+  }
+  return artifacts.get(path);
+}
 const tokenArtifact = artifact("MockERC20");
 const factoryArtifact = artifact("InheritanceVaultWLDFactoryOnePerOwner");
 const usdcArtifact = artifact("MockUSDCYield", "MockUSDC");
 const usdcFactoryArtifact = artifact("MockUSDCYield", "MockUSDCYieldFactory");
 const usdcVaultArtifact = artifact("MockUSDCYield", "MockUSDCYieldVault");
 const legacyArtifact = artifact("InheritanceAutomation.t", "LegacyAutomationFactory");
-const factoryInterface = new Interface(factoryArtifact.abi);
-const usdcVaultInterface = new Interface(usdcVaultArtifact.abi);
+const factoryInterface = factoryArtifact.interface;
+const usdcVaultInterface = usdcVaultArtifact.interface;
 const selector = factoryInterface.getFunction("executeInheritance").selector;
 const mnemonic = "test test test test test test test test test test test junk"; // Anvil's public fixture.
 const keeper = HDNodeWallet.fromPhrase(mnemonic, undefined, "m/44'/60'/0'/0/2");
@@ -226,7 +233,10 @@ try {
   // Every role signs locally: Anvil unlocked accounts can retain either chain
   // ID across a deliberate switch. The fixture provider discovers the current
   // local chain before signing; no real wallet or RPC is used.
-  const fixtureSigner = index =>
+  // Reuse only the local signing identity. Each transaction still resolves
+  // its chain ID and nonce against the live disposable chain.
+  const signers = [];
+  const fixtureSigner = index => signers[index] ??=
     HDNodeWallet.fromPhrase(mnemonic, undefined, `m/44'/60'/0'/0/${index}`).connect(provider);
   const owner = fixtureSigner(0);
   const heir = fixtureSigner(1);
@@ -286,7 +296,7 @@ try {
     return { DB, native, faults };
   }
   async function deploy(art, signer, args) {
-    const contract = await new ContractFactory(art.abi, art.bytecode.object, signer).deploy(...args);
+    const contract = await new ContractFactory(art.interface, art.bytecode.object, signer).deploy(...args);
     await contract.waitForDeployment();
     if (art === factoryArtifact && deploymentGas == null) {
       deploymentGas = (await contract.deploymentTransaction().wait()).gasUsed;
